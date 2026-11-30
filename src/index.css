@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cardo", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-ui: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --color-hotel-navy: #1A2B3C;
+  --color-hotel-gold: #C9A45C;
+  --color-hotel-gold-hover: #B69047;
+  --color-hotel-beige: #F8F5F0;
+  --color-hotel-text: #555555;
+  --color-hotel-border: #EAEAEA;
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #555555;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-serif);
+    color: #1A2B3C;
+    letter-spacing: -0.01em;
+  }
+
+  button, nav, .font-ui {
+    font-family: var(--font-ui);
+  }
+}
+
+/* Editorial nav underline & button micro-interactions (KAEME / NAYA inspired) */
+.nav-link-editorial {
+  position: relative;
+  transition: color 300ms var(--ease-hover);
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: #C9A45C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms var(--ease-editorial);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.btn-luxury {
+  transition:
+    background-color 280ms var(--ease-hover),
+    border-color 280ms var(--ease-hover),
+    color 280ms var(--ease-hover),
+    transform 280ms var(--ease-hover),
+    box-shadow 320ms var(--ease-hover);
+}
+
+.btn-luxury:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(26, 43, 60, 0.16);
+}
+
+.btn-luxury:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-luxury svg {
+  transition: transform 280ms var(--ease-hover);
+}
+
+.btn-luxury:hover svg {
+  transform: translateX(1.5px);
+}
+
+.card-luxury {
+  transition:
+    transform 440ms var(--ease-hover),
+    box-shadow 440ms var(--ease-hover),
+    border-color 350ms var(--ease-hover);
+}
+
+.card-luxury:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(26, 43, 60, 0.12);
+}
+
+.img-luxury-zoom {
+  transition: transform 620ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.group:hover .img-luxury-zoom,
+.card-luxury:hover .img-luxury-zoom {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-link-editorial::after,
+  .btn-luxury,
+  .btn-luxury svg,
+  .card-luxury,
+  .img-luxury-zoom {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Official Google Sign-In button styling (workspace-integration) */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  height: 40px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 12px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  gap: 10px;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+}
+
+.gsi-material-button-contents {
+  flex-grow: 1;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}

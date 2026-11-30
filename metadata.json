@@ -1,0 +1,6 @@
+{
+  "name": "Savannah Haven Hotel — Tamale, Ghana",
+  "description": "Modern boutique hotel website in Tamale, Ghana featuring live Google Calendar room and conference hall availability, instant WhatsApp reservation support, and an integrated hotel management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
